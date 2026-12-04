@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ollie and the Christmas Clock</title>
+<meta name="description" content="A 24-day advent adventure: one Ollie story every night from December 1 to Christmas Eve.">
+<link rel="icon" href="clock.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #101b3a;
+    --night-2: #1c2d5a;
+    --gold: #f2c35b;
+    --gold-soft: #ffe7a3;
+    --cream: #fdf8ec;
+    --ink: #3a2a1c;
+    --red: #b8322b;
+    --green: #2f6b4a;
+    --muted: #b9c3e0;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh;
+    font-family: "Lora", Georgia, serif;
+    color: var(--cream);
+    background: radial-gradient(ellipse at top, var(--night-2) 0%, var(--night) 60%) fixed, var(--night);
+    overflow-x: hidden;
+  }
+  /* gentle falling snow */
+  .snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .snow i {
+    position: absolute; top: -10px; width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(255,255,255,.75); filter: blur(.5px);
+    animation: fall linear infinite;
+  }
+  @keyframes fall { to { transform: translate3d(var(--drift), 105vh, 0); } }
+  @media (prefers-reduced-motion: reduce) { .snow { display: none; } }
+
+  .wrap { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 32px 16px 56px; }
+
+  header { text-align: center; }
+  .emblem {
+    width: 150px; height: 150px; border-radius: 50%; object-fit: cover;
+    border: 5px solid var(--gold); box-shadow: 0 0 0 6px rgba(242,195,91,.18), 0 10px 40px rgba(0,0,0,.5);
+  }
+  h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin: 18px 0 6px; color: var(--gold-soft); letter-spacing: .5px;
+       text-shadow: 0 3px 14px rgba(0,0,0,.5); }
+  .tagline { margin: 0 auto; max-width: 560px; color: var(--muted); font-style: italic; font-size: 1.05rem; line-height: 1.5; }
+  .byline { margin-top: 6px; color: var(--muted); font-size: .9rem; letter-spacing: 1px; text-transform: uppercase; }
+
+  /* tonight panel */
+  .tonight {
+    margin: 30px auto 10px; max-width: 760px; display: flex; gap: 22px; align-items: center;
+    background: linear-gradient(135deg, rgba(242,195,91,.16), rgba(255,255,255,.05));
+    border: 1px solid rgba(242,195,91,.45); border-radius: 22px; padding: 18px; text-align: left;
+  }
+  .tonight img { width: 150px; height: 150px; border-radius: 14px; object-fit: cover; flex: none; box-shadow: 0 6px 20px rgba(0,0,0,.4); }
+  .tonight .kicker { color: var(--gold); text-transform: uppercase; letter-spacing: 2px; font-size: .8rem; font-weight: 700; }
+  .tonight h2 { margin: 4px 0 4px; font-size: 1.6rem; }
+  .tonight p { margin: 0 0 12px; color: var(--muted); }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; cursor: pointer; text-decoration: none;
+    font: 600 1rem "Lora", Georgia, serif; border-radius: 999px; padding: 10px 20px; border: none;
+    background: var(--gold); color: #3b2a06; box-shadow: 0 4px 14px rgba(0,0,0,.3);
+    transition: transform .15s ease, background .15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); background: var(--gold-soft); }
+  .btn:focus-visible, .card:focus-visible, .read-toggle:focus-visible, .peek:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+  /* progress */
+  .progress { margin: 28px auto 6px; text-align: center; }
+  .progress .label { font-weight: 600; color: var(--gold-soft); margin-bottom: 10px; }
+  .gears { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; max-width: 640px; margin: 0 auto; }
+  .gears svg { width: 22px; height: 22px; }
+  .gears .off { fill: rgba(255,255,255,.14); }
+  .gears .on { fill: var(--gold); filter: drop-shadow(0 0 4px rgba(242,195,91,.7)); }
+
+  .controls { display: flex; justify-content: center; margin: 16px 0 4px; }
+  .peek { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; color: var(--muted); font-size: .95rem; user-select: none; }
+  .peek input { width: 18px; height: 18px; accent-color: var(--gold); }
+
+  /* calendar grid */
+  .grid {
+    margin-top: 24px; display: grid; gap: 18px;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  }
+  .card {
+    position: relative; border-radius: 18px; overflow: hidden; background: var(--cream); color: var(--ink);
+    box-shadow: 0 8px 24px rgba(0,0,0,.35); display: flex; flex-direction: column;
+    transition: transform .2s ease, box-shadow .2s ease; text-decoration: none;
+  }
+  a.card:hover { transform: translateY(-4px) rotate(-.4deg); box-shadow: 0 14px 34px rgba(0,0,0,.45); }
+  .card img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+  .card .meta { padding: 10px 12px 12px; }
+  .card .day { font-size: .78rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--red); font-weight: 700; }
+  .card .title { font-weight: 700; font-size: 1.05rem; line-height: 1.25; margin-top: 2px; }
+  .badge {
+    position: absolute; top: 10px; left: 10px; width: 40px; height: 40px; border-radius: 50%;
+    display: grid; place-items: center; font-weight: 700; color: #3b2a06; background: var(--gold);
+    box-shadow: 0 3px 10px rgba(0,0,0,.35); font-size: 1.05rem;
+  }
+  .ribbon {
+    position: absolute; top: 12px; right: -34px; transform: rotate(35deg); background: var(--red); color: #fff;
+    font-size: .72rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 4px 40px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.3);
+  }
+  .card.tonight-card { outline: 4px solid var(--gold); }
+  .read-toggle {
+    position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border-radius: 50%; border: none; cursor: pointer;
+    background: rgba(255,255,255,.88); display: grid; place-items: center; box-shadow: 0 3px 10px rgba(0,0,0,.3);
+  }
+  .read-toggle svg { width: 22px; height: 22px; fill: #c9c1ad; }
+  .read-toggle.done { background: var(--gold); }
+  .read-toggle.done svg { fill: #fff; }
+  .card.tonight-card .read-toggle { top: 46px; }
+
+  /* closed advent doors */
+  .door {
+    aspect-ratio: auto; min-height: 100%; background:
+      linear-gradient(160deg, #2b4a85 0%, #1a2f5c 100%);
+    color: var(--cream); border: 2px dashed rgba(255,255,255,.25);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    padding: 24px 12px; min-height: 250px;
+  }
+  .door .num { font-size: 3.4rem; font-weight: 700; color: var(--gold-soft); line-height: 1; text-shadow: 0 3px 12px rgba(0,0,0,.4); }
+  .door .when { margin-top: 6px; letter-spacing: 1.5px; text-transform: uppercase; font-size: .78rem; color: var(--muted); }
+  .door .soon { margin-top: 12px; font-style: italic; color: var(--muted); font-size: .9rem; }
+  .door .flake { width: 34px; height: 34px; margin-bottom: 10px; fill: rgba(255,255,255,.55); }
+
+  footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 44px; line-height: 1.6; }
+
+  @media (max-width: 560px) {
+    .tonight { flex-direction: column; text-align: center; }
+    .tonight img { width: 100%; height: auto; aspect-ratio: 1; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .card .title { font-size: .95rem; }
+    .door { min-height: 190px; }
+    .door .num { font-size: 2.6rem; }
+  }
+</style>
+</head>
+<body>
+<div class="snow" aria-hidden="true" id="snow"></div>
+
+<div class="wrap">
+  <header>
+    <img class="emblem" src="clock.jpg" alt="The Christmas Clock, carved into a giant snowy spruce">
+    <h1>Ollie and the Christmas Clock</h1>
+    <p class="tagline">A 24-day advent adventure. On the first night of December, a great gale scatters the Christmas Clock’s golden gears — and only slow, patient Ollie can find them all before Christmas Eve.</p>
+    <div class="byline">by Sam Gallant</div>
+  </header>
+
+  <section class="tonight" id="tonight" hidden></section>
+
+  <section class="progress" aria-live="polite">
+    <div class="label" id="gearLabel">Gears found: 0 of 24</div>
+    <div class="gears" id="gears"></div>
+  </section>
+
+  <div class="controls">
+    <label class="peek"><input type="checkbox" id="noPeek"> No peeking — hide stories that aren’t due yet</label>
+  </div>
+
+  <main class="grid" id="grid" aria-label="Advent calendar of stories"></main>
+
+  <footer>
+    Tap a story to open it. Tap the gear on a story once you’ve read it together to add it to the Christmas Clock.<br>
+    © 2026 Sam Gallant · Ollie and the Christmas Clock
+  </footer>
+</div>
+
+<script src="books.js"></script>
+<script>
+(function () {
+  const GEAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3h-4l-.4 2.9a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1L11 21h4l.4-2.9a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>';
+  const FLAKE = '<svg class="flake" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 2h2v4.1l2.3-2.3 1.4 1.4L13 8.9V11h2.1l3.7-3.7 1.4 1.4-2.3 2.3H22v2h-4.1l2.3 2.3-1.4 1.4-3.7-3.7H13v2.1l3.7 3.7-1.4 1.4-2.3-2.3V22h-2v-4.1l-2.3 2.3-1.4-1.4 3.7-3.7V13H8.9l-3.7 3.7-1.4-1.4L6.1 13H2v-2h4.1L3.8 8.7l1.4-1.4L8.9 11H11V8.9L7.3 5.2l1.4-1.4L11 6.1z"/></svg>';
+
+  const books = (window.OLLIE_BOOKS || []).slice().sort((a, b) => a.day - b.day);
+  const byDay = new Map(books.map(b => [b.day, b]));
+  const href = p => encodeURI(p);
+
+  // storage is optional: the page works fine without it
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  let readDays = new Set(store.get("ollieClock.read", []));
+  let noPeek = store.get("ollieClock.noPeek", false);
+
+  // which day is "tonight"?
+  const now = new Date();
+  let today = 1;
+  if (now.getMonth() === 11) today = Math.min(now.getDate(), 24);
+  if (now.getMonth() === 11 && now.getDate() > 24) today = 24;
+  const dueDay = (now.getMonth() === 11) ? Math.min(now.getDate(), 24) : (now.getMonth() < 11 ? 0 : 24);
+
+  function renderGears() {
+    const g = document.getElementById("gears");
+    g.innerHTML = "";
+    for (let d = 1; d <= 24; d++) {
+      const span = document.createElement("span");
+      span.innerHTML = GEAR;
+      span.firstChild.setAttribute("class", readDays.has(d) ? "on" : "off");
+      span.title = "Day " + d + (readDays.has(d) ? " — read" : "");
+      g.appendChild(span);
+    }
+    document.getElementById("gearLabel").textContent = "Gears found: " + readDays.size + " of 24";
+  }
+
+  function renderTonight() {
+    const t = document.getElementById("tonight");
+    const b = byDay.get(today);
+    if (!b) { t.hidden = true; return; }
+    t.hidden = false;
+    t.innerHTML =
+      '<img src="' + href(b.cover) + '" alt="Cover of Day ' + b.day + '">' +
+      '<div><div class="kicker">' + (now.getMonth() === 11 && now.getDate() <= 24 ? "Tonight’s story" : "Start here") + ' · December ' + b.day + '</div>' +
+      '<h2>Day ' + b.day + ': ' + b.title + '</h2>' +
+      '<p>Snuggle up — the Christmas Clock is waiting.</p>' +
+      '<a class="btn" href="' + href(b.pdf) + '" target="_blank" rel="noopener">Read tonight’s story</a></div>';
+  }
+
+  function renderGrid() {
+    const grid = document.getElementById("grid");
+    grid.innerHTML = "";
+    for (let d = 1; d <= 24; d++) {
+      const b = byDay.get(d);
+      const hidden = noPeek && d > dueDay;
+      if (b && !hidden) {
+        const a = document.createElement("a");
+        a.className = "card" + (d === today ? " tonight-card" : "");
+        a.href = href(b.pdf);
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.setAttribute("aria-label", "Day " + d + ", December " + d + ": " + b.title);
+        a.innerHTML =
+          '<img src="' + href(b.cover) + '" alt="" loading="lazy">' +
+          '<span class="badge">' + d + '</span>' +
+          (d === today ? '<span class="ribbon">Tonight</span>' : '') +
+          '<div class="meta"><div class="day">December ' + d + '</div><div class="title">' + b.title + '</div></div>';
+        const btn = document.createElement("button");
+        btn.className = "read-toggle" + (readDays.has(d) ? " done" : "");
+        btn.innerHTML = GEAR;
+        btn.title = readDays.has(d) ? "We read this one! (tap to undo)" : "Tap when you’ve read it";
+        btn.setAttribute("aria-label", (readDays.has(d) ? "Marked as read: " : "Mark as read: ") + "Day " + d);
+        btn.addEventListener("click", e => {
+          e.preventDefault(); e.stopPropagation();
+          readDays.has(d) ? readDays.delete(d) : readDays.add(d);
+          store.set("ollieClock.read", [...readDays]);
+          renderGrid(); renderGears();
+        });
+        a.appendChild(btn);
+        grid.appendChild(a);
+      } else {
+        const div = document.createElement("div");
+        div.className = "card door";
+        div.innerHTML = FLAKE + '<div class="num">' + d + '</div><div class="when">December ' + d + '</div>' +
+          '<div class="soon">' + (b ? "Ready — no peeking!" : "Coming soon") + '</div>';
+        grid.appendChild(div);
+      }
+    }
+  }
+
+  const peek = document.getElementById("noPeek");
+  peek.checked = noPeek;
+  peek.addEventListener("change", () => { noPeek = peek.checked; store.set("ollieClock.noPeek", noPeek); renderGrid(); });
+
+  // snowflakes
+  const snow = document.getElementById("snow");
+  for (let i = 0; i < 45; i++) {
+    const f = document.createElement("i");
+    const s = 3 + Math.random() * 5;
+    f.style.left = (Math.random() * 100) + "vw";
+    f.style.width = f.style.height = s + "px";
+    f.style.opacity = (.35 + Math.random() * .6).toFixed(2);
+    f.style.setProperty("--drift", ((Math.random() - .5) * 120) + "px");
+    f.style.animationDuration = (9 + Math.random() * 12) + "s";
+    f.style.animationDelay = (-Math.random() * 20) + "s";
+    snow.appendChild(f);
+  }
+
+  renderTonight(); renderGears(); renderGrid();
+})();
+</script>
+</body>
+</html>
