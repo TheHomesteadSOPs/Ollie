@@ -10,4 +10,12 @@ window.OLLIE_BOOKS = [
   { day: 7, title: "Milo’s Gingerbread",        pdf: "Day 07 - December 7.pdf", cover: "covers/day07.jpg" },
   { day: 8, title: "Sledding Hill",             pdf: "Day 08 - December 8.pdf", cover: "covers/day08.jpg" },
   { day: 9, title: "The Frozen Pond",           pdf: "Day 09 - December 9.pdf", cover: "covers/day09.jpg" },
+  { day: 10, title: "Meow Comes Home",          pdf: "Day 10 - December 10.pdf", cover: "covers/day10.jpg" },
+  { day: 11, title: "Bramble’s Winter Games",   pdf: "Day 11 - December 11.pdf", cover: "covers/day11.jpg" },
+  { day: 12, title: "The Moonlit Meadow",       pdf: "Day 12 - December 12.pdf", cover: "covers/day12.jpg" },
+  { day: 13, title: "Critter Corner",           pdf: "Day 13 - December 13.pdf", cover: "covers/day13.jpg" },
+  { day: 14, title: "Barnaby’s Cave",           pdf: "Day 14 - December 14.pdf", cover: "covers/day14.jpg" },
+  { day: 15, title: "The Frozen Falls",         pdf: "Day 15 - December 15.pdf", cover: "covers/day15.jpg" },
+  { day: 16, title: "The Mountain Market",      pdf: "Day 16 - December 16.pdf", cover: "covers/day16.jpg" },
+  { day: 17, title: "The Crooked Tree",         pdf: "Day 17 - December 17.pdf", cover: "covers/day17.jpg" },
 ];
