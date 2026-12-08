@@ -18,4 +18,6 @@ window.OLLIE_BOOKS = [
   { day: 15, title: "The Frozen Falls",         pdf: "Day 15 - December 15.pdf", cover: "covers/day15.jpg" },
   { day: 16, title: "The Mountain Market",      pdf: "Day 16 - December 16.pdf", cover: "covers/day16.jpg" },
   { day: 17, title: "The Crooked Tree",         pdf: "Day 17 - December 17.pdf", cover: "covers/day17.jpg" },
+  { day: 18, title: "The Lonely Magpie",        pdf: "Day 18 - December 18.pdf", cover: "covers/day18.jpg" },
+  { day: 19, title: "A New Nest",               pdf: "Day 19 - December 19.pdf", cover: "covers/day19.jpg" },
 ];
