@@ -20,4 +20,8 @@ window.OLLIE_BOOKS = [
   { day: 17, title: "The Crooked Tree",         pdf: "Day 17 - December 17.pdf", cover: "covers/day17.jpg" },
   { day: 18, title: "The Lonely Magpie",        pdf: "Day 18 - December 18.pdf", cover: "covers/day18.jpg" },
   { day: 19, title: "A New Nest",               pdf: "Day 19 - December 19.pdf", cover: "covers/day19.jpg" },
+  { day: 20, title: "The Blizzard",             pdf: "Day 20 - December 20.pdf", cover: "covers/day20.jpg" },
+  { day: 21, title: "The Forest Gives Up",      pdf: "Day 21 - December 21.pdf", cover: "covers/day21.jpg" },
+  { day: 22, title: "Inside the Clock",         pdf: "Day 22 - December 22.pdf", cover: "covers/day22.jpg" },
+  { day: 23, title: "The Star on the Tree",     pdf: "Day 23 - December 23.pdf", cover: "covers/day23.jpg" },
 ];
