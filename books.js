@@ -24,4 +24,5 @@ window.OLLIE_BOOKS = [
   { day: 21, title: "The Forest Gives Up",      pdf: "Day 21 - December 21.pdf", cover: "covers/day21.jpg" },
   { day: 22, title: "Inside the Clock",         pdf: "Day 22 - December 22.pdf", cover: "covers/day22.jpg" },
   { day: 23, title: "The Star on the Tree",     pdf: "Day 23 - December 23.pdf", cover: "covers/day23.jpg" },
+  { day: 24, title: "Christmas Eve",            pdf: "Day 24 - December 24.pdf", cover: "covers/day24.jpg" },
 ];
